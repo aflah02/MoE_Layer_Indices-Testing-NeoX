@@ -1,0 +1,29 @@
+{
+  "case": "pp2",
+  "rank": 1,
+  "layout": {
+    "3": "ParallelDroplessMoE"
+  },
+  "expected_moe": [
+    0,
+    3
+  ],
+  "losses": [
+    6.282519817352295,
+    6.245335102081299
+  ],
+  "expert_weight_max_updates": {
+    "3": 0.004150390625
+  },
+  "first_router_inputs": {
+    "3": {
+      "raw_max_error": 3.62890625,
+      "normalized_max_error": 0.00774073600769043,
+      "matches_layernorm": true
+    }
+  },
+  "model_digest": "da516ee5da7c79bab584f9c547c1251b17fb391756e4cc610c58d1761d757528",
+  "torch": "2.3.0a0+ebedce2",
+  "deepspeed": "0.16.5+0c91f204",
+  "gpu": "NVIDIA H100 PCIe"
+}

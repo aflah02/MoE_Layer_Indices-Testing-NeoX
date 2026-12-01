@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="34" time="9.413" timestamp="2026-12-01T21:16:36.560639" hostname="7f602a96c8fb"><testcase classname="tests.neox_args.test_neoxargs_load" name="test_gradient_clipping_is_passed_to_deepspeed" time="0.028" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_clip_grad_with_gradient_clipping_raises" time="0.016" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_moe_layer_indices_override_expert_interval[None-expected0]" time="0.023" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1]" time="0.018" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_invalid_moe_layer_indices_raise[overwrite_values0-entry 12 is out of range]" time="0.018" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_invalid_moe_layer_indices_raise[overwrite_values1-more than once]" time="0.016" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_invalid_moe_layer_indices_raise[overwrite_values2-cannot use MoE]" time="0.035" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_strip_deprecated_config_keys" time="0.009" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_gradient_clipping_default_matches_deepspeed" time="0.009" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_125M_local_setup" time="0.048" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_125M_local_setup_text_generation" time="0.040" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_350M_local_setup" time="0.035" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_760M_local_setup" time="0.035" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_2_7B_local_setup" time="0.053" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_6_7B_local_setup" time="0.038" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_13B_local_setup" time="0.034" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_1_3B_local_setup" time="0.034" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_load_arguments_175B_local_setup" time="0.034" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_fail_instantiate_without_required_params" time="0.011" /><testcase classname="tests.neox_args.test_neoxargs_load" name="test_neoxargs_fail_instantiate_without_any_params" time="0.009" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices0-empty]" time="0.043" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices1-out of range]" time="0.027" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices2-out of range]" time="0.022" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices3-more than once]" time="0.021" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices4-must contain integers]" time="0.018" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices5-must contain integers]" time="0.018" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_invalid_list[indices6-must contain integers]" time="0.019" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_hybrid_indices[amlp]" time="0.031" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_hybrid_indices[gmlp]" time="0.031" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_hybrid_indices[rwkv]" time="0.031" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_hybrid_indices[mamba]" time="0.029" /><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_wrong_container_reports_config_error[1]" time="0.020"><failure message="AttributeError: type object 'list' has no attribute '__origin__'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c0')
+indices = 1
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+&gt;           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+&lt;string&gt;:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+&gt;               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError</failure></testcase><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_wrong_container_reports_config_error[1,3]" time="0.021"><failure message="AttributeError: type object 'list' has no attribute '__origin__'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c1')
+indices = '1,3'
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+&gt;           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+&lt;string&gt;:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+&gt;               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError</failure></testcase><testcase classname="logs.moe_layer_indices_testing.test_config" name="test_wrong_container_reports_config_error[indices2]" time="0.022"><failure message="AttributeError: type object 'list' has no attribute '__origin__'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c2')
+indices = {1: 3}
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+&gt;           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+&lt;string&gt;:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+&gt;               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError</failure></testcase></testsuite></testsuites>

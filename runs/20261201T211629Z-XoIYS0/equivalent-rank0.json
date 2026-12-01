@@ -1,0 +1,38 @@
+{
+  "case": "equivalent",
+  "rank": 0,
+  "layout": {
+    "0": "ParallelDroplessMoE",
+    "1": "ParallelMLP",
+    "2": "ParallelDroplessMoE",
+    "3": "ParallelMLP"
+  },
+  "expected_moe": [
+    0,
+    2
+  ],
+  "losses": [
+    6.251477241516113,
+    6.222732067108154
+  ],
+  "expert_weight_max_updates": {
+    "0": 0.004150390625,
+    "2": 0.004150390625
+  },
+  "first_router_inputs": {
+    "0": {
+      "raw_max_error": 2.9453125,
+      "normalized_max_error": 0.007700204849243164,
+      "matches_layernorm": true
+    },
+    "2": {
+      "raw_max_error": 2.994140625,
+      "normalized_max_error": 0.00772547721862793,
+      "matches_layernorm": true
+    }
+  },
+  "model_digest": "128b5b8ee9147a3e81e9c05cc2ac6ae12765e39ef8ef2d3d136107f2cbb4ec64",
+  "torch": "2.3.0a0+ebedce2",
+  "deepspeed": "0.16.5+0c91f204",
+  "gpu": "NVIDIA H100 PCIe"
+}

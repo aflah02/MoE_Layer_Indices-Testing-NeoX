@@ -1,0 +1,14 @@
+case	exit_code
+config	1
+explicit	0
+interval	0
+equivalent	0
+dense	0
+hybrid	1
+pp2	0
+tp2	0
+te_explicit	1
+te_interval	1
+hybrid_dense	1
+hybrid_equal_axes	0
+interval_parity	0

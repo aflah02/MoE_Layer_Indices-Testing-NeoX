@@ -1,0 +1,226 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/tmp/tmp.z4YTDyn9db/.hypothesis/examples')
+rootdir: /checkout
+configfile: tests/pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 34 items
+Running 34 items in this shard: tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed, tests/neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises, tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0], tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1], tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0-entry 12 is out of range], tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1-more than once], tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2-cannot use MoE], tests/neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys, tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params, tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params, logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices0-empty], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices1-out of range], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices2-out of range], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices3-more than once], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices4-must contain integers], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices5-must contain integers], logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices6-must contain integers], logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[amlp], logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[gmlp], logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[rwkv], logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[mamba], logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1], logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1,3], logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[indices2]
+
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed PASSED [  2%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises PASSED [  5%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0] PASSED [  8%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1] PASSED [ 11%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0-entry 12 is out of range] PASSED [ 14%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1-more than once] PASSED [ 17%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2-cannot use MoE] PASSED [ 20%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys PASSED [ 23%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed PASSED [ 26%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup PASSED [ 29%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation PASSED [ 32%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup PASSED [ 35%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup PASSED [ 38%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup PASSED [ 41%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup PASSED [ 44%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup PASSED [ 47%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup PASSED [ 50%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup PASSED [ 52%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params PASSED [ 55%]
+../../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params PASSED [ 58%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices0-empty] PASSED [ 61%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices1-out of range] PASSED [ 64%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices2-out of range] PASSED [ 67%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices3-more than once] PASSED [ 70%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices4-must contain integers] PASSED [ 73%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices5-must contain integers] PASSED [ 76%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_invalid_list[indices6-must contain integers] PASSED [ 79%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[amlp] PASSED [ 82%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[gmlp] PASSED [ 85%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[rwkv] PASSED [ 88%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_hybrid_indices[mamba] PASSED [ 91%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1] FAILED [ 94%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1,3] FAILED [ 97%]
+../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[indices2] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_wrong_container_reports_config_error[1] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c0')
+indices = 1
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+>           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+<string>:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+>               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError
+----------------------------- Captured stdout call -----------------------------
+NeoXArgs.from_ymls() ['/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c0/model.yml']
+________________ test_wrong_container_reports_config_error[1,3] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c1')
+indices = '1,3'
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+>           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+<string>:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+>               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError
+----------------------------- Captured stdout call -----------------------------
+NeoXArgs.from_ymls() ['/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c1/model.yml']
+_____________ test_wrong_container_reports_config_error[indices2] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c2')
+indices = {1: 3}
+
+    @pytest.mark.parametrize("indices", [1, "1,3", {1: 3}])
+    def test_wrong_container_reports_config_error(tmp_path, indices):
+        with pytest.raises((ValueError, TypeError)):
+>           load(tmp_path, moe_layer_indices=indices)
+
+/checkout/logs/moe_layer_indices_testing/test_config.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/checkout/logs/moe_layer_indices_testing/test_config.py:14: in load
+    return NeoXArgs.from_ymls([str(path)])
+/checkout/megatron/neox_arguments/arguments.py:569: in from_ymls
+    return cls(**config)
+<string>:329: in __init__
+    ???
+/checkout/megatron/neox_arguments/arguments.py:403: in __post_init__
+    if not self.validate_types():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NeoXArgs(distributed_backend='nccl', local_rank=None, rank=None, lazy_mpu_init=False, short_seq_prob=0.1, eod_mask_los...ter_addr=None, launcher='pdsh', force_multi=False, autotuning_run=None, no_ssh_check=False, comment=None, account=None)
+
+    def validate_types(self):
+        """
+        At runtime, checks types are actually the type specified.
+        """
+        for field_name, field_def in self.__dataclass_fields__.items():
+            actual_value = getattr(self, field_name)
+            if actual_value is None:
+                continue  # we allow for some values not to be configured
+    
+            if self.autotuning is not None and actual_value == "auto":
+                continue
+    
+            actual_type = type(actual_value)
+            if actual_type != field_def.type:
+                if (
+                    actual_type == int and field_def.type == float
+                ):  # floats should be able to be configured as ints
+                    continue
+    
+                # for typing.Literal (i.e a list of choices) - checks that actual value is in accepted values
+>               elif field_def.type.__origin__ == Literal:
+E               AttributeError: type object 'list' has no attribute '__origin__'
+
+/checkout/megatron/neox_arguments/arguments.py:1868: AttributeError
+----------------------------- Captured stdout call -----------------------------
+NeoXArgs.from_ymls() ['/tmp/pytest-of-root/pytest-0/test_wrong_container_reports_c2/model.yml']
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.10/dist-packages/wandb/analytics/sentry.py:90
+  /usr/local/lib/python3.10/dist-packages/wandb/analytics/sentry.py:90: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+    self.hub = sentry_sdk.Hub(client)
+
+<string>:8
+  <string>:8: PytestDeprecationWarning: A private pytest class or function was used.
+
+tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0]
+tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0-entry 12 is out of range]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1-more than once]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2-cannot use MoE]
+  /checkout/megatron/neox_arguments/arguments.py:1284: DeprecationWarning: The 'warn' function is deprecated, use 'warning' instead
+    logging.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------------------- generated xml file: /results/config.xml --------------------
+=========================== short test summary info ============================
+FAILED ../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1]
+FAILED ../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[1,3]
+FAILED ../../checkout/logs/moe_layer_indices_testing/test_config.py::test_wrong_container_reports_config_error[indices2]
+=================== 3 failed, 31 passed, 9 warnings in 9.41s ===================

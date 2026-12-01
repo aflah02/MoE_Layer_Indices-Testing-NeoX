@@ -1,0 +1,50 @@
+attention_config:
+- - - global
+  - 4
+attention_dropout: 0.0
+bias_dropout_fusion: false
+bias_gelu_fusion: false
+checkpoint_activations: false
+data_path: synthetic
+global_num_gpus: 2
+gradient_accumulation_steps: 2
+hidden_dropout: 0.0
+hidden_size: 64
+layernorm_fusion: false
+lr_decay_style: constant
+max_position_embeddings: 32
+model_parallel_size: 2
+moe_expert_interval: 2
+moe_layer_indices:
+- 3
+- 0
+moe_num_experts: 2
+moe_router_type: sinkhorn
+no_weight_tying: true
+norm: layernorm
+num_attention_heads: 4
+num_layers: 4
+optimizer:
+  params:
+    lr: 0.002
+  type: Adam
+pack_impl: unpacked
+partition_activations: false
+pipe_parallel_size: 0
+pipe_partition_method: uniform
+pos_emb: learned
+precision: bfloat16
+rope_fusion: false
+scaled_masked_softmax_fusion: false
+scaled_upper_triang_masked_softmax_fusion: false
+seed: 1234
+seq_length: 16
+tokenizer_type: CharLevelTokenizer
+train_iters: 2
+train_micro_batch_size_per_gpu: 2
+use_wandb: false
+user_script: train.py
+warmup: 0.0
+weight_decay: 0.0
+zero_optimization:
+  stage: 0

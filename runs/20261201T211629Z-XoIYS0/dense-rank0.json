@@ -1,0 +1,21 @@
+{
+  "case": "dense",
+  "rank": 0,
+  "layout": {
+    "0": "ParallelMLP",
+    "1": "ParallelMLP",
+    "2": "ParallelMLP",
+    "3": "ParallelMLP"
+  },
+  "expected_moe": [],
+  "losses": [
+    6.229425430297852,
+    6.221290588378906
+  ],
+  "expert_weight_max_updates": {},
+  "first_router_inputs": {},
+  "model_digest": "e1b5b66c36905bfcd408594fd9267026406b658db5d80381ff50aa8508bec27f",
+  "torch": "2.3.0a0+ebedce2",
+  "deepspeed": "0.16.5+0c91f204",
+  "gpu": "NVIDIA H100 PCIe"
+}
